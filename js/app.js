@@ -278,7 +278,7 @@ const APP = {
             ${lesson.phrases.map(p=>`
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <span>&ldquo;${p}&rdquo;</span>
-                <button class="speaker-btn" onclick="APP.speak('</span>${p.replace(/'/g,"\\'")}</span>')" title="Dengar">
+                <button class="speaker-btn" onclick="APP.speak('${p}')" title="Dengar">
                   <i class="bi bi-volume-up-fill"></i>
                 </button>
               </div>
