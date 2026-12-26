@@ -6,7 +6,6 @@ const APP = {
   synth: window.speechSynthesis,
   mediaRecorder: null,
   audioChunks: [],
-  currentPage: 'home',
   
   // Storage keys
   KEYS: {
@@ -391,7 +390,7 @@ const APP = {
     // Check if English
     const englishWords = words.filter(w=>/^[a-z]+$/.test(w));
     if(englishWords.length / words.length < 0.5 && words.length > 2){
-      feedback.push({type:'warning', message:'⚠️似乎是 Indonesian words detected.', explanation:'Coba gunakan bahasa Inggris untuk latihan terbaik.'});
+      feedback.push({type:'warning', message:'⚠️Sepertinya ada kata bahasa Indonesia yang terdeteksi.', explanation:'Coba gunakan bahasa Inggris untuk latihan terbaik.'});
     }
     
     if(feedback.length === 0){
@@ -423,7 +422,7 @@ const APP = {
     this.synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-US';
-    utterance.rate = 0.9;
+    utterance.rate = this.getProgress().rate || 0.9;
     this.synth.speak(utterance);
   },
 
