@@ -112,90 +112,90 @@ const APP = {
   getInstallBanner(){
     if(this.deferredPrompt) {
       return `
-        &lt;div class="install-banner" id="install-banner">
-          &lt;i class="bi bi-download me-2">&lt;/i>
-          &lt;div class="flex-grow-1">
-            &lt;strong>Instal AISAR Speak&lt;/strong>
-            &lt;small class="d-block">Akses lebih cepat, gunakan offline&lt;/small>
-          &lt;/div>
-          &lt;button class="btn btn-sm" id="install-btn">Instal&lt;/button>
-        &lt;/div>`;
+        <div class="install-banner" id="install-banner">
+          <i class="bi bi-download me-2"></i>
+          <div class="flex-grow-1">
+            <strong>Instal AISAR Speak</strong>
+            <small class="d-block">Akses lebih cepat, gunakan offline</small>
+          </div>
+          <button class="btn btn-sm" id="install-btn">Instal</button>
+        </div>`;
     }
     return `
-      &lt;div class="alert alert-info mb-3" role="alert">
-        &lt;i class="bi bi-info-circle me-2">&lt;/i>
-        &lt;small>&lt;strong>Tip Instalasi:&lt;/strong> Klik ikon install di address bar browser untuk menginstal aplikasi ini sebagai PWA di perangkat Anda.&lt;/small>
-      &lt;/div>`;
+      <div class="alert alert-info mb-3" role="alert">
+        <i class="bi bi-info-circle me-2"></i>
+        <small><strong>Tip Instalasi:</strong> Klik ikon install di address bar browser untuk menginstal aplikasi ini sebagai PWA di perangkat Anda.</small>
+      </div>`;
   },
 
   getStreakCard(streak){
     return `
-      &lt;div class="card mb-3">
-        &lt;div class="card-body d-flex align-items-center">
-          &lt;span class="streak-flame me-3">${streak > 0 ? '🔥' : '💤'}&lt;/span>
-          &lt;div>
-            &lt;h6 class="mb-0">Streak Belajar&lt;/h6>
-            &lt;small class="text-muted">${streak > 0 ? streak + ' hari berturut-turut!' : 'Mulai hari ini dan bangun streak!'}&lt;/small>
-          &lt;/div>
-        &lt;/div>
-      &lt;/div>`;
+      <div class="card mb-3">
+        <div class="card-body d-flex align-items-center">
+          <span class="streak-flame me-3">${streak > 0 ? '🔥' : '💤'}</span>
+          <div>
+            <h6 class="mb-0">Streak Belajar</h6>
+            <small class="text-muted">${streak > 0 ? streak + ' hari berturut-turut!' : 'Mulai hari ini dan bangun streak!'}</small>
+          </div>
+        </div>
+      </div>`;
   },
 
   getDashboardStats(completed, total, vocab){
     return `
-      &lt;div class="row g-3 mb-3">
-        &lt;div class="col-4">
-          &lt;div class="card stat-card">
-            &lt;div class="stat-value">${completed}&lt;/div>
-            &lt;div class="stat-label">Pelajaran&lt;/div>
-          &lt;/div>
-        &lt;/div>
-        &lt;div class="col-4">
-          &lt;div class="card stat-card">
-            &lt;div class="stat-value">${vocab}&lt;/div>
-            &lt;div class="stat-label">Kata Disimpan&lt;/div>
-          &lt;/div>
-        &lt;/div>
-        &lt;div class="col-4">
-          &lt;div class="card stat-card">
-            &lt;div class="stat-value">${total}&lt;/div>
-            &lt;div class="stat-label">Total Materi&lt;/div>
-          &lt;/div>
-        &lt;/div>
-      &lt;/div>`;
+      <div class="row g-3 mb-3">
+        <div class="col-4">
+          <div class="card stat-card">
+            <div class="stat-value">${completed}</div>
+            <div class="stat-label">Pelajaran</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card stat-card">
+            <div class="stat-value">${vocab}</div>
+            <div class="stat-label">Kata Disimpan</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card stat-card">
+            <div class="stat-value">${total}</div>
+            <div class="stat-label">Total Materi</div>
+          </div>
+        </div>
+      </div>`;
   },
 
   getQuickActions(){
     return `
-      &lt;div class="d-grid gap-2 mb-3">
-        &lt;button class="btn btn-primary" onclick="APP.navigateTo('speak')">
-          &lt;i class="bi bi-mic me-2">&lt;/i>Mulai Latihan Berbicara
-        &lt;/button>
-        &lt;button class="btn btn-outline-primary" onclick="APP.navigateTo('learn')">
-          &lt;i class="bi bi-book me-2">&lt;/i>Lihat Semua Pelajaran
-        &lt;/button>
-      &lt;/div>`;
+      <div class="d-grid gap-2 mb-3">
+        <button class="btn btn-primary" onclick="APP.navigateTo('speak')">
+          <i class="bi bi-mic me-2"></i>Mulai Latihan Berbicara
+        </button>
+        <button class="btn btn-outline-primary" onclick="APP.navigateTo('learn')">
+          <i class="bi bi-book me-2"></i>Lihat Semua Pelajaran
+        </button>
+      </div>`;
   },
 
   getRecentLessons(){
     const progress = this.getProgress();
     const recent = this.LESSONS.slice(0,3);
-    let html = '&lt;h6 class="mb-3">Pelajaran Populer&lt;/h6>';
+    let html = '<h6 class="mb-3">Pelajaran Populer</h6>';
     recent.forEach(l=>{
       const done = progress.completedLessons && progress.completedLessons.includes(l.id);
       html += `
-        &lt;div class="card lesson-card" onclick="APP.openLesson(${l.id})">
-          &lt;div class="card-body py-3">
-            &lt;div class="d-flex align-items-center">
-              &lt;span class="me-3" style="font-size:1.5rem">${l.emoji}&lt;/span>
-              &lt;div class="flex-grow-1">
-                &lt;h6 class="mb-1">${l.title}&lt;/h6>
-                &lt;small class="text-muted">${l.desc}&lt;/small>
-              &lt;/div>
-              ${done ? '&lt;span class="badge bg-success">✓&lt;/span>' : '&lt;span class="badge bg-secondary">Baru&lt;/span>'}
-            &lt;/div>
-          &lt;/div>
-        &lt;/div>`;
+        <div class="card lesson-card" onclick="APP.openLesson(${l.id})">
+          <div class="card-body py-3">
+            <div class="d-flex align-items-center">
+              <span class="me-3" style="font-size:1.5rem">${l.emoji}</span>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">${l.title}</h6>
+                <small class="text-muted">${l.desc}</small>
+              </div>
+              ${done ? '<span class="badge bg-success">✓</span>' : '<span class="badge bg-secondary">Baru</span>'}
+            </div>
+          </div>
+        </div>`;
     });
     return html;
   },
@@ -210,27 +210,27 @@ const APP = {
     const container = document.getElementById('learn-content');
     if(!container) return;
     const progress = this.getProgress();
-    let html = '&lt;h5 class="mb-3">📚 Daftar Pelajaran&lt;/h5>';
+    let html = '<h5 class="mb-3">📚 Daftar Pelajaran</h5>';
     
     const levels = ['Pemula','Menengah','Mahir'];
     levels.forEach(level=>{
       const lessons = this.LESSONS.filter(l=>l.level===level);
-      html += `&lt;h6 class="mt-3 mb-2 text-muted">${level === 'Pemula' ? '🟢' : level === 'Menengah' ? '🟡' : '🔴'} ${level}&lt;/h6>`;
+      html += `<h6 class="mt-3 mb-2 text-muted">${level === 'Pemula' ? '🟢' : level === 'Menengah' ? '🟡' : '🔴'} ${level}</h6>`;
       lessons.forEach(l=>{
         const done = progress.completedLessons && progress.completedLessons.includes(l.id);
         html += `
-          &lt;div class="card lesson-card" onclick="APP.openLesson(${l.id})">
-            &lt;div class="card-body py-3">
-              &lt;div class="d-flex align-items-center">
-                &lt;span class="me-3" style="font-size:1.5rem">${l.emoji}&lt;/span>
-                &lt;div class="flex-grow-1">
-                  &lt;h6 class="mb-1">${l.title}&lt;/h6>
-                  &lt;small class="text-muted">${l.desc}&lt;/small>
-                &lt;/div>
-                ${done ? '&lt;i class="bi bi-check-circle-fill text-success">&lt;/i>' : '&lt;i class="bi bi-circle text-muted">&lt;/i>'}
-              &lt;/div>
-            &lt;/div>
-          &lt;/div>`;
+          <div class="card lesson-card" onclick="APP.openLesson(${l.id})">
+            <div class="card-body py-3">
+              <div class="d-flex align-items-center">
+                <span class="me-3" style="font-size:1.5rem">${l.emoji}</span>
+                <div class="flex-grow-1">
+                  <h6 class="mb-1">${l.title}</h6>
+                  <small class="text-muted">${l.desc}</small>
+                </div>
+                ${done ? '<i class="bi bi-check-circle-fill text-success"></i>' : '<i class="bi bi-circle text-muted"></i>'}
+              </div>
+            </div>
+          </div>`;
       });
     });
     container.innerHTML = html;
@@ -259,60 +259,60 @@ const APP = {
     const synthSupported = 'speechSynthesis' in window;
     
     let html = `
-      &lt;div class="speak-area">
-        &lt;h5 class="mb-1">${lesson.emoji} ${lesson.title}&lt;/h5>
-        &lt;small>${lesson.desc}&lt;/small>
-        &lt;div class="mt-3">
-          &lt;button class="mic-btn ${this.isRecording ? 'recording' : ''}" id="mic-btn" onclick="APP.toggleRecording()">
-            &lt;i class="bi bi-mic-fill">&lt;/i>
-          &lt;/button>
-          &lt;p class="mt-2 mb-0" style="font-size:.85rem">
+      <div class="speak-area">
+        <h5 class="mb-1">${lesson.emoji} ${lesson.title}</h5>
+        <small>${lesson.desc}</small>
+        <div class="mt-3">
+          <button class="mic-btn ${this.isRecording ? 'recording' : ''}" id="mic-btn" onclick="APP.toggleRecording()">
+            <i class="bi bi-mic-fill"></i>
+          </button>
+          <p class="mt-2 mb-0" style="font-size:.85rem">
             ${this.isRecording ? '🔴 Merekam... Klik untuk berhenti' : 'Klik mikrofon untuk mulai berbicara'}
-          &lt;/p>
-        &lt;/div>
-      &lt;/div>
-      &lt;div class="card mb-3">
-        &lt;div class="card-body">
-          &lt;h6>💡 Frasa Kunci:&lt;/h6>
-          &lt;div class="mt-2">
+          </p>
+        </div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h6>💡 Frasa Kunci:</h6>
+          <div class="mt-2">
             ${lesson.phrases.map(p=>`
-              &lt;div class="d-flex align-items-center justify-content-between mb-2">
-                &lt;span>&ldquo;${p}&rdquo;&lt;/span>
-                &lt;button class="speaker-btn" onclick="APP.speak('&lt;/span>${p.replace(/'/g,"\\'")}&lt;/span>')" title="Dengar">
-                  &lt;i class="bi bi-volume-up-fill">&lt;/i>
-                &lt;/button>
-              &lt;/div>
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span>&ldquo;${p}&rdquo;</span>
+                <button class="speaker-btn" onclick="APP.speak('</span>${p.replace(/'/g,"\\'")}</span>')" title="Dengar">
+                  <i class="bi bi-volume-up-fill"></i>
+                </button>
+              </div>
             `).join('')}
-          &lt;/div>
-        &lt;/div>
-      &lt;/div>`;
+          </div>
+        </div>
+      </div>`;
 
     if(!speechSupported){
       html += `
-        &lt;div class="alert alert-warning">
-          &lt;i class="bi bi-exclamation-triangle me-2">&lt;/i>
-          &lt;small>Browser Anda tidak mendukung Speech Recognition. Gunakan Chrome, Edge, atau Safari untuk fitur terbaik.&lt;/small>
-        &lt;/div>`;
+        <div class="alert alert-warning">
+          <i class="bi bi-exclamation-triangle me-2"></i>
+          <small>Browser Anda tidak mendukung Speech Recognition. Gunakan Chrome, Edge, atau Safari untuk fitur terbaik.</small>
+        </div>`;
     }
 
     html += `
-      &lt;div id="transcript-area" class="transcript-box" style="display:none">
-        &lt;strong>📝 Teks yang Anda ucapkan:&lt;/strong>
-        &lt;div id="transcript-text" class="mt-1">&lt;/div>
-      &lt;/div>
-      &lt;div id="feedback-area" class="mt-3">&lt;/div>
-      &lt;div class="card mt-3">
-        &lt;div class="card-body">
-          &lt;div class="d-flex gap-2">
-            &lt;button class="btn btn-success flex-fill" onclick="APP.completeLesson(${lesson.id})">
-              &lt;i class="bi bi-check-lg me-1">&lt;/i>Selesai
-            &lt;/button>
-            &lt;button class="btn btn-outline-secondary" onclick="APP.speak('Hello! This is AISAR Speak. Let us practice English together!')">
-              &lt;i class="bi bi-volume-up">&lt;/i> Contoh
-            &lt;/button>
-          &lt;/div>
-        &lt;/div>
-      &lt;/div>
+      <div id="transcript-area" class="transcript-box" style="display:none">
+        <strong>📝 Teks yang Anda ucapkan:</strong>
+        <div id="transcript-text" class="mt-1"></div>
+      </div>
+      <div id="feedback-area" class="mt-3"></div>
+      <div class="card mt-3">
+        <div class="card-body">
+          <div class="d-flex gap-2">
+            <button class="btn btn-success flex-fill" onclick="APP.completeLesson(${lesson.id})">
+              <i class="bi bi-check-lg me-1"></i>Selesai
+            </button>
+            <button class="btn btn-outline-secondary" onclick="APP.speak('Hello! This is AISAR Speak. Let us practice English together!')">
+              <i class="bi bi-volume-up"></i> Contoh
+            </button>
+          </div>
+        </div>
+      </div>
       ${this.getTutorHandoff()}`;
 
     container.innerHTML = html;
@@ -331,14 +331,14 @@ const APP = {
       this.recognition.onresult = (e)=>{
         let final = '';
         let interim = '';
-        for(let i=e.resultIndex; i&lt;e.results.length; i++){
+        for(let i=e.resultIndex; i<e.results.length; i++){
           if(e.results[i].isFinal) final += e.results[i][0].transcript;
           else interim += e.results[i][0].transcript;
         }
         const area = document.getElementById('transcript-area');
         const text = document.getElementById('transcript-text');
         if(area) area.style.display = 'block';
-        if(text) text.innerHTML = final + '&lt;span class="interim">' + interim + '&lt;/span>';
+        if(text) text.innerHTML = final + '<span class="interim">' + interim + '</span>';
         if(final) this.analyzeSpeech(final);
       };
       
@@ -384,13 +384,13 @@ const APP = {
     
     // Word count check
     const words = lower.split(/\s+/).filter(w=>w.length>0);
-    if(words.length &lt; 3){
+    if(words.length < 3){
       feedback.push({type:'warning', message:'⚠️ Coba ucapkan kalimat yang lebih panjang.', explanation:'Latihan mengucapkan kalimat lengkap membantu meningkatkan kelancaran.'});
     }
     
     // Check if English
     const englishWords = words.filter(w=>/^[a-z]+$/.test(w));
-    if(englishWords.length / words.length &lt; 0.5 && words.length > 2){
+    if(englishWords.length / words.length < 0.5 && words.length > 2){
       feedback.push({type:'warning', message:'⚠️似乎是 Indonesian words detected.', explanation:'Coba gunakan bahasa Inggris untuk latihan terbaik.'});
     }
     
@@ -401,12 +401,12 @@ const APP = {
     const area = document.getElementById('feedback-area');
     if(area){
       area.innerHTML = feedback.map(f=>`
-        &lt;div class="card feedback-card ${f.type} mb-2">
-          &lt;div class="card-body py-2">
-            &lt;strong>${f.message}&lt;/strong>
-            &lt;br>&lt;small class="text-muted">${f.explanation}&lt;/small>
-          &lt;/div>
-        &lt;/div>
+        <div class="card feedback-card ${f.type} mb-2">
+          <div class="card-body py-2">
+            <strong>${f.message}</strong>
+            <br><small class="text-muted">${f.explanation}</small>
+          </div>
+        </div>
       `).join('');
     }
     
@@ -443,51 +443,51 @@ const APP = {
     const offset = circumference - (pct/100)*circumference;
     
     container.innerHTML = `
-      &lt;h5 class="mb-3">📊 Progress Belajar&lt;/h5>
-      &lt;div class="card mb-3">
-        &lt;div class="card-body text-center">
-          &lt;div class="progress-ring mb-3">
-            &lt;svg width="120" height="120">
-              &lt;circle class="circle-bg" cx="60" cy="60" r="52"/>
-              &lt;circle class="circle-fill" cx="60" cy="60" r="52" 
+      <h5 class="mb-3">📊 Progress Belajar</h5>
+      <div class="card mb-3">
+        <div class="card-body text-center">
+          <div class="progress-ring mb-3">
+            <svg width="120" height="120">
+              <circle class="circle-bg" cx="60" cy="60" r="52"/>
+              <circle class="circle-fill" cx="60" cy="60" r="52" 
                 stroke-dasharray="${circumference}" 
                 stroke-dashoffset="${offset}"/>
-            &lt;/svg>
-            &lt;div class="progress-text">${pct}%&lt;/div>
-          &lt;/div>
-          &lt;h6>Pelajaran Selesai&lt;/h6>
-          &lt;small class="text-muted">${completed} dari ${total} pelajaran&lt;/small>
-        &lt;/div>
-      &lt;/div>
-      &lt;div class="row g-3 mb-3">
-        &lt;div class="col-6">
-          &lt;div class="card stat-card">
-            &lt;div class="stat-value">${sessions}&lt;/div>
-            &lt;div class="stat-label">Sesi Latihan&lt;/div>
-          &lt;/div>
-        &lt;/div>
-        &lt;div class="col-6">
-          &lt;div class="card stat-card">
-            &lt;div class="stat-value">${vocabCount}&lt;/div>
-            &lt;div class="stat-label">Kosakata&lt;/div>
-          &lt;/div>
-        &lt;/div>
-      &lt;/div>
-      &lt;h6 class="mb-2">📖 Kosakata Saya&lt;/h6>
-      &lt;div class="vocab-grid">
+            </svg>
+            <div class="progress-text">${pct}%</div>
+          </div>
+          <h6>Pelajaran Selesai</h6>
+          <small class="text-muted">${completed} dari ${total} pelajaran</small>
+        </div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-6">
+          <div class="card stat-card">
+            <div class="stat-value">${sessions}</div>
+            <div class="stat-label">Sesi Latihan</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card stat-card">
+            <div class="stat-value">${vocabCount}</div>
+            <div class="stat-label">Kosakata</div>
+          </div>
+        </div>
+      </div>
+      <h6 class="mb-2">📖 Kosakata Saya</h6>
+      <div class="vocab-grid">
         ${Object.entries(vocab).length === 0 ? 
-          '&lt;div class="empty-state col-12">&lt;i class="bi bi-journal-x">&lt;/i>&lt;small>Belum ada kata disimpan. Klik kata di pelajaran untuk menyimpan.&lt;/small>&lt;/div>' :
+          '<div class="empty-state col-12"><i class="bi bi-journal-x"></i><small>Belum ada kata disimpan. Klik kata di pelajaran untuk menyimpan.</small></div>' :
           Object.entries(vocab).map(([word,data])=>`
-            &lt;div class="vocab-item">
-              &lt;div class="word">${word}&lt;/div>
-              &lt;div class="meaning">${data.meaning || ''}&lt;/div>
-              &lt;button class="btn btn-sm btn-outline-danger mt-1" onclick="APP.removeWord('${word}')">
-                &lt;i class="bi bi-trash">&lt;/i>
-              &lt;/button>
-            &lt;/div>
+            <div class="vocab-item">
+              <div class="word">${word}</div>
+              <div class="meaning">${data.meaning || ''}</div>
+              <button class="btn btn-sm btn-outline-danger mt-1" onclick="APP.removeWord('${word}')">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
           `).join('')
         }
-      &lt;/div>`;
+      </div>`;
   },
 
   // Profile Page
@@ -498,61 +498,61 @@ const APP = {
     const streak = progress.streak || 0;
     
     container.innerHTML = `
-      &lt;h5 class="mb-3">👤 Profil&lt;/h5>
-      &lt;div class="card mb-3">
-        &lt;div class="card-body text-center">
-          &lt;div class="profile-avatar">A&lt;/div>
-          &lt;h5>Pembelajar AISAR&lt;/h5>
-          &lt;small class="text-muted">Streak: ${streak} hari 🔥&lt;/small>
-        &lt;/div>
-      &lt;/div>
-      &lt;div class="card mb-3">
-        &lt;div class="card-body">
-          &lt;h6>⚙️ Pengaturan&lt;/h6>
-          &lt;div class="d-flex justify-content-between align-items-center py-2">
-            &lt;span>Kecepatan bicara&lt;/span>
-            &lt;select class="form-select form-select-sm" style="width:auto" onchange="APP.setRate(this.value)">
-              &lt;option value="0.7" ${(progress.rate||0.9)===0.7?'selected':''}>Pelan&lt;/option>
-              &lt;option value="0.9" ${(progress.rate||0.9)===0.9?'selected':''}>Normal&lt;/option>
-              &lt;option value="1.1" ${(progress.rate||0.9)===1.1?'selected':''}>Cepat&lt;/option>
-            &lt;/select>
-          &lt;/div>
-          &lt;div class="d-flex justify-content-between align-items-center py-2">
-            &lt;span>Notifikasi&lt;/span>
-            &lt;div class="form-check form-switch">
-              &lt;input class="form-check-input" type="checkbox" ${progress.notifications?'checked':''} onchange="APP.toggleNotif(this.checked)">
-            &lt;/div>
-          &lt;/div>
-        &lt;/div>
-      &lt;/div>
-      &lt;div class="card">
-        &lt;div class="card-body">
-          &lt;h6>🗑️ Reset Data&lt;/h6>
-          &lt;p class="small text-muted">Hapus semua progress dan kosakata yang tersimpan.&lt;/p>
-          &lt;button class="btn btn-outline-danger btn-sm" onclick="APP.resetData()">Reset Semua Data&lt;/button>
-        &lt;/div>
-      &lt;/div>`;
+      <h5 class="mb-3">👤 Profil</h5>
+      <div class="card mb-3">
+        <div class="card-body text-center">
+          <div class="profile-avatar">A</div>
+          <h5>Pembelajar AISAR</h5>
+          <small class="text-muted">Streak: ${streak} hari 🔥</small>
+        </div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h6>⚙️ Pengaturan</h6>
+          <div class="d-flex justify-content-between align-items-center py-2">
+            <span>Kecepatan bicara</span>
+            <select class="form-select form-select-sm" style="width:auto" onchange="APP.setRate(this.value)">
+              <option value="0.7" ${(progress.rate||0.9)===0.7?'selected':''}>Pelan</option>
+              <option value="0.9" ${(progress.rate||0.9)===0.9?'selected':''}>Normal</option>
+              <option value="1.1" ${(progress.rate||0.9)===1.1?'selected':''}>Cepat</option>
+            </select>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2">
+            <span>Notifikasi</span>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" ${progress.notifications?'checked':''} onchange="APP.toggleNotif(this.checked)">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h6>🗑️ Reset Data</h6>
+          <p class="small text-muted">Hapus semua progress dan kosakata yang tersimpan.</p>
+          <button class="btn btn-outline-danger btn-sm" onclick="APP.resetData()">Reset Semua Data</button>
+        </div>
+      </div>`;
   },
 
   // Tutor Handoff
   getTutorHandoff(){
     return `
-      &lt;div class="card mt-3">
-        &lt;div class="card-body">
-          &lt;h6>🤖 Tutor Lanjutan dengan ChatGPT&lt;/h6>
-          &lt;p class="small text-muted">Salin prompt di bawah dan buka ChatGPT untuk latihan lebih mendalam dengan AI tutor.&lt;/p>
-          &lt;div class="prompt-box position-relative" id="chatgpt-prompt">
-            &lt;button class="btn btn-sm btn-outline-primary copy-btn" onclick="APP.copyPrompt()">
-              &lt;i class="bi bi-clipboard">&lt;/i> Salin
-            &lt;/button>
+      <div class="card mt-3">
+        <div class="card-body">
+          <h6>🤖 Tutor Lanjutan dengan ChatGPT</h6>
+          <p class="small text-muted">Salin prompt di bawah dan buka ChatGPT untuk latihan lebih mendalam dengan AI tutor.</p>
+          <div class="prompt-box position-relative" id="chatgpt-prompt">
+            <button class="btn btn-sm btn-outline-primary copy-btn" onclick="APP.copyPrompt()">
+              <i class="bi bi-clipboard"></i> Salin
+            </button>
             Kamu adalah tutor bahasa Inggris yang sabar dan suportif. Bantu saya berlatih berbicara bahasa Inggris. Berikan koreksi ramah dalam bahasa Indonesia, saran perbaikan, dan latihan tambahan. Mulai dengan percakapan santai tentang hobi saya.
-          &lt;/div>
-          &lt;a href="https://chat.openai.com" target="_blank" class="btn btn-primary w-100 mt-2">
-            &lt;i class="bi bi-box-arrow-up-right me-1">&lt;/i>Buka ChatGPT
-          &lt;/a>
-          &lt;small class="text-muted d-block mt-2 text-center">Tidak memerlukan API key atau backend.&lt;/small>
-        &lt;/div>
-      &lt;/div>`;
+          </div>
+          <a href="https://chat.openai.com" target="_blank" class="btn btn-primary w-100 mt-2">
+            <i class="bi bi-box-arrow-up-right me-1"></i>Buka ChatGPT
+          </a>
+          <small class="text-muted d-block mt-2 text-center">Tidak memerlukan API key atau backend.</small>
+        </div>
+      </div>`;
   },
 
   copyPrompt(){
